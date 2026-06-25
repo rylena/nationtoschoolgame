@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAE Memory Match</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="game-header" aria-label="Game status">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M16 2.5c.8 4.4 4.1 7.8 8.4 8.7-4.3.9-7.6 4.3-8.4 8.7-.9-4.4-4.1-7.8-8.4-8.7 4.3-.9 7.5-4.3 8.4-8.7Z" />
+              <path d="M16 21.2c.5 2.6 2.4 4.6 5 5.2-2.6.5-4.5 2.5-5 5.1-.5-2.6-2.5-4.6-5-5.1 2.5-.6 4.5-2.6 5-5.2Z" />
+            </svg>
+          </span>
+          <h1>UAE Memory Match</h1>
+        </div>
+
+        <div class="status-row">
+          <div class="stat">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M8.4 3.2 5.8 14.8a2.4 2.4 0 0 0 1.8 2.9l1.2.3a2.4 2.4 0 0 0 2.9-1.8l2.6-11.6a2.4 2.4 0 0 0-1.8-2.9l-1.2-.3a2.4 2.4 0 0 0-2.9 1.8Z" />
+                <path d="M16 6.7 14.4 14a2 2 0 0 0 1.5 2.4l.9.2a2 2 0 0 0 2.4-1.5l1.6-7.3a2 2 0 0 0-1.5-2.4l-.9-.2A2 2 0 0 0 16 6.7Z" />
+              </svg>
+            </span>
+            <span class="stat-copy">
+              <span>Moves</span>
+              <strong id="moves">0</strong>
+            </span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+                <path d="M16 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+                <path d="M2.8 21a5.2 5.2 0 0 1 10.4 0Z" />
+                <path d="M10.8 21a5.2 5.2 0 0 1 10.4 0Z" />
+              </svg>
+            </span>
+            <span class="stat-copy">
+              <span>Pairs</span>
+              <strong><span id="pairs">0</span> / 6</strong>
+            </span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 3h10v3h3v2.2a5 5 0 0 1-5 5h-.2A5.5 5.5 0 0 1 13 15v2h3v3H8v-3h3v-2a5.5 5.5 0 0 1-1.8-1.8H9a5 5 0 0 1-5-5V6h3Zm0 5H6v.2A3 3 0 0 0 8.4 11 7.2 7.2 0 0 1 7 8Zm10 0a7.2 7.2 0 0 1-1.4 3A3 3 0 0 0 18 8.2V8Z" />
+              </svg>
+            </span>
+            <span class="stat-copy">
+              <span>Best</span>
+              <strong id="best">--</strong>
+            </span>
+          </div>
+          <button class="restart-button" id="restart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.8 8.3A7.6 7.6 0 1 0 19 16h-2.3a5.5 5.5 0 1 1-.3-5.9l-2.7 2.7H21V5.5Z" />
+            </svg>
+            <span>Restart</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="board-wrap" aria-label="UAE memory card board">
+        <div class="board" id="board"></div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="progress-strip" aria-label="Pair progress">
+          <span class="flag-chip" aria-hidden="true"></span>
+          <div class="progress-dots" id="progressDots"></div>
+        </div>
+        <p class="credit">Made by Rylen Ani 12D</p>
+      </footer>
+    </main>
+
+    <div class="win-panel" id="winPanel" role="status" aria-live="polite" hidden>
+      <div>
+        <strong id="winTitle">All pairs found</strong>
+        <span id="winText"></span>
+      </div>
+      <button class="small-button" id="playAgain" type="button">Play again</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
